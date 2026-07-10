@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Viridis Vita | Bienestar, rápido y saludable</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* Código organizado: se recomienda separar HTML/CSS/JS en producción. */
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+background:#f6faf6;
+color:#333;
+
+}
+
+header{
+
+position:sticky;
+top:0;
+z-index:1000;
+
+background:white;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:18px 60px;
+
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+
+}
+
+.logo{
+
+display:flex;
+align-items:center;
+gap:15px;
+
+}
+
+.logo img{
+
+width:75px;
+
+}
+
+.logo h1{
+
+color:#2E7D32;
+font-size:34px;
+
+}
+
+.logo p{
+
+font-size:14px;
+color:#777;
+
+}
+
+nav a{
+
+text-decoration:none;
+margin-left:35px;
+font-weight:600;
+color:#2E7D32;
+transition:.3s;
+
+}
+
+nav a:hover{
+
+color:#66BB6A;
+
+}
+
+.hero{
+
+height:520px;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+background:
+
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+
+url("https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1600&q=80");
+
+background-size:cover;
+background-position:center;
+
+color:white;
+
+}
+
+.hero h2{
+
+font-size:55px;
+margin-bottom:20px;
+
+}
+
+.hero p{
+
+font-size:22px;
+max-width:800px;
+line-height:1.7;
+
+}
+
+.hero button{
+
+margin-top:35px;
+
+padding:18px 40px;
+
+border:none;
+
+background:#43A047;
+
+color:white;
+
+font-size:19px;
+
+border-radius:40px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.hero button:hover{
+
+transform:scale(1.05);
+
+background:#2E7D32;
+
+}
+
+.container{
+
+display:flex;
+gap:35px;
+padding:50px;
+
+}
+
+.menu{
+
+flex:3;
+
+display:grid;
+
+grid-template-columns:
+
+repeat(auto-fit,minmax(290px,1fr));
+
+gap:30px;
+
+}
+
+.card{
+
+background:white;
+
+border-radius:18px;
+
+overflow:hidden;
+
+box-shadow:0 6px 18px rgba(0,0,0,.12);
+
+transition:.35s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.card img{
+
+width:100%;
+height:240px;
+object-fit:cover;
+
+}
+
+.card-content{
+
+padding:20px;
+
+}
+
+.card h3{
+
+font-size:26px;
+color:#2E7D32;
+
+}
+
+.card p{
+
+margin:12px 0;
+line-height:1.6;
+
+}
+
+.price{
+
+font-size:28px;
+
+font-weight:bold;
+
+color:#43A047;
+
+margin:15px 0;
+
+}
+
+.card button{
+
+width:100%;
+
+padding:14px;
+
+border:none;
+
+background:#2E7D32;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+border-radius:8px;
+
+transition:.3s;
+
+}
+
+.card button:hover{
+
+background:#43A047;
+
+}
+
+.cart{
+
+flex:1;
+
+background:white;
+
+padding:25px;
+
+border-radius:18px;
+
+box-shadow:0 6px 18px rgba(0,0,0,.12);
+
+height:max-content;
+
+position:sticky;
+
+top:110px;
+
+}
+
+.cart h2{
+
+color:#2E7D32;
+
+margin-bottom:20px;
+
+}
+
+.cart ul{
+
+padding-left:18px;
+
+margin-bottom:20px;
+
+}
+
+.total{
+
+font-size:25px;
+
+font-weight:bold;
+
+margin-top:20px;
+
+}
+
+.envio{
+
+margin:18px 0;
+
+background:#FFF8E1;
+
+padding:12px;
+
+border-left:5px solid orange;
+
+border-radius:6px;
+
+font-size:14px;
+
+}
+
+input,select{
+
+width:100%;
+
+padding:12px;
+
+margin-top:10px;
+
+border-radius:8px;
+
+border:1px solid #ccc;
+
+}
+
+.cart button{
+
+margin-top:15px;
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+background:#2E7D32;
+
+color:white;
+
+font-size:17px;
+
+cursor:pointer;
+
+border-radius:8px;
+
+}
+
+.cart button:hover{
+
+background:#43A047;
+
+}
+
+/* MODAL */
+
+.modal{
+
+display:none;
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(0,0,0,.7);
+
+justify-content:center;
+
+align-items:center;
+
+z-index:9999;
+
+}
+
+.modal-content{
+
+background:white;
+
+width:500px;
+
+border-radius:15px;
+
+overflow:hidden;
+
+animation:aparecer .3s;
+
+}
+
+@keyframes aparecer{
+
+from{
+
+transform:scale(.8);
+
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+
+.modal img{
+
+width:100%;
+
+height:260px;
+
+object-fit:cover;
+
+}
+
+.modal-body{
+
+padding:20px;
+
+}
+
+.modal-body h2{
+
+color:#2E7D32;
+
+margin-bottom:10px;
+
+}
+
+.modal-body p{
+
+line-height:1.6;
+
+margin-bottom:10px;
+
+}
+
+.cerrar{
+
+float:right;
+
+font-size:35px;
+
+cursor:pointer;
+
+padding:10px 20px;
+
+}
+
+footer{
+
+margin-top:50px;
+
+background:#2E7D32;
+
+color:white;
+
+padding:30px;
+
+text-align:center;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<img src="logo.jpg">
+
+<div>
+
+<h1>Viridis Vita</h1>
+
+<p>Bienestar, rápido y saludable</p>
+
+</div>
+
+</div>
+
+<nav>
+
+<a href="#">Inicio</a>
+
+<a href="#menu">Menú</a>
+
+<a href="#">Pedidos</a>
+
+<a href="#">Contacto</a>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h2>Alimenta tu bienestar</h2>
+
+<p>
+
+Comida saludable preparada con ingredientes frescos,
+envases ecológicos y el mejor sabor para acompañar tu día.
+
+</p>
+
+<button onclick="document.getElementById('menu').scrollIntoView()">
+
+Ver Menú
+
+</button>
+
+</section>
+<div class="container">
+
+<!-- ==========================
+        MENÚ DE PRODUCTOS
+========================== -->
+
+<section class="menu" id="menu">
+
+<!-- ENSALADA -->
+
+<div class="card">
+
+<img src="ensalada.jpg" alt="Ensalada Fresca">
+
+<div class="card-content">
+
+<h3>🥗 Ensalada Fresca</h3>
+
+<p>
+
+Lechuga crespa, aguacate,
+tomate cherry,
+pepino y pollo salteado.
+
+</p>
+
+<div class="price">
+
+$4.50
+
+</div>
+
+<button onclick="abrirModal(
+
+'Ensalada Fresca',
+
+'ensalada.jpg',
+
+4.50,
+
+'Una ensalada fresca preparada con ingredientes naturales cuidadosamente seleccionados para ofrecer una comida ligera, nutritiva y deliciosa.',
+
+'• Aguacate\n• Tomate Cherry\n• Pepino\n• Lechuga Crespa\n• Pollo Salteado',
+
+'390 kcal\n32 g proteína\n18 g carbohidratos\n20 g grasas saludables'
+
+)">
+
+👁 Ver detalles
+
+</button>
+
+</div>
+
+</div>
+
+<!-- BOWL -->
+
+<div class="card">
+
+<img src="bowl.jpg" alt="Bowl Saludable">
+
+<div class="card-content">
+
+<h3>🥣 Bowl Saludable</h3>
+
+<p>
+
+Aguacate,
+zanahoria,
+pimiento,
+tomate cherry,
+lechuga crespa,
+pollo salteado
+y pepino en dados.
+
+</p>
+
+<div class="price">
+
+$5.50
+
+</div>
+
+<button onclick="abrirModal(
+
+'Bowl Saludable',
+
+'bowl.jpg',
+
+5.50,
+
+'Nuestro Bowl Saludable ofrece una combinación equilibrada de vegetales frescos y proteína magra para brindar energía y una alimentación completa.',
+
+'• Aguacate\n• Zanahoria\n• Pimiento\n• Tomate Cherry\n• Lechuga Crespa\n• Pollo Salteado\n• Pepino en dados',
+
+'430 kcal\n36 g proteína\n19 g carbohidratos\n21 g grasas saludables'
+
+)">
+
+👁 Ver detalles
+
+</button>
+
+</div>
+
+</div>
+
+<!-- WRAP -->
+
+<div class="card">
+
+<img src="wrap.jpg" alt="Wrap Proteico">
+
+<div class="card-content">
+
+<h3>🌯 Wrap Proteico</h3>
+
+<p>
+
+Tortilla integral,
+pollo salteado,
+berenjena blanqueada
+y zucchini amarillo.
+
+</p>
+
+<div class="price">
+
+$4.75
+
+</div>
+
+<button onclick="abrirModal(
+
+'Wrap Proteico',
+
+'wrap.jpg',
+
+4.75,
+
+'Ideal para quienes buscan una comida rápida, saludable y práctica, con ingredientes frescos y alto contenido de proteína.',
+
+'• Tortilla Integral\n• Pollo Salteado\n• Berenjena\n• Zucchini Amarillo',
+
+'405 kcal\n34 g proteína\n26 g carbohidratos\n14 g grasas saludables'
+
+)">
+
+👁 Ver detalles
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+          CARRITO
+========================== -->
+
+<aside class="cart">
+
+<h2>
+
+🛒 Tu Pedido
+
+</h2>
+
+<ul id="lista"></ul>
+
+<div class="total">
+
+Total:
+$
+<span id="total">
+
+0.00
+
+</span>
+
+</div>
+
+<div class="envio">
+
+🚚 El costo del envío se calcula aparte según la ubicación del cliente.
+
+</div>
+
+<input
+type="text"
+placeholder="Nombre del cliente">
+
+<input
+type="text"
+placeholder="Dirección de entrega">
+
+<select>
+
+<option>Efectivo</option>
+
+<option>Transferencia</option>
+
+<option>Tarjeta</option>
+
+</select>
+
+<button onclick="finalizar()">
+
+Finalizar Pedido
+
+</button>
+
+</aside>
+
+</div>
+
+<!-- ==========================
+      MODAL DE PRODUCTOS
+========================== -->
+
+<div
+class="modal"
+id="modal">
+
+<div
+class="modal-content">
+
+<span
+class="cerrar"
+onclick="cerrarModal()">
+
+&times;
+
+</span>
+
+<img
+id="modalImagen">
+
+<div class="modal-body">
+
+<h2 id="modalTitulo"></h2>
+
+<p id="modalDescripcion"></p>
+
+<h3 style="color:#2E7D32">
+
+Ingredientes
+
+</h3>
+
+<p id="modalIngredientes"></p>
+
+<h3 style="color:#2E7D32">
+
+Información Nutricional
+
+</h3>
+
+<p id="modalNutricion"></p>
+
+<h2
+style="margin-top:20px;color:#43A047;"
+id="modalPrecio">
+
+</h2>
+
+<button
+id="btnAgregar"
+style="
+width:100%;
+margin-top:15px;
+padding:15px;
+font-size:18px;
+">
+
+Agregar al carrito
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+<script>
+
+let total = 0;
+
+/*==========================
+      ABRIR MODAL
+==========================*/
+
+function abrirModal(nombre,imagen,precio,descripcion,ingredientes,nutricion){
+
+document.getElementById("modal").style.display="flex";
+
+document.getElementById("modalImagen").src=imagen;
+
+document.getElementById("modalTitulo").innerHTML=nombre;
+
+document.getElementById("modalDescripcion").innerHTML=descripcion;
+
+document.getElementById("modalIngredientes").innerHTML=
+ingredientes.replace(/\n/g,"<br>");
+
+document.getElementById("modalNutricion").innerHTML=
+nutricion.replace(/\n/g,"<br>");
+
+document.getElementById("modalPrecio").innerHTML=
+"$"+precio.toFixed(2);
+
+document.getElementById("btnAgregar").onclick=function(){
+
+agregar(nombre,precio);
+
+cerrarModal();
+
+};
+
+}
+
+/*==========================
+      CERRAR MODAL
+==========================*/
+
+function cerrarModal(){
+
+document.getElementById("modal").style.display="none";
+
+}
+
+/* Cerrar al hacer clic fuera del cuadro */
+
+window.onclick=function(e){
+
+let modal=document.getElementById("modal");
+
+if(e.target==modal){
+
+cerrarModal();
+
+}
+
+}
+
+/*==========================
+      AGREGAR PRODUCTO
+==========================*/
+
+function agregar(nombre,precio){
+
+let lista=document.getElementById("lista");
+
+let item=document.createElement("li");
+
+item.style.display="flex";
+item.style.justifyContent="space-between";
+item.style.alignItems="center";
+item.style.marginBottom="10px";
+
+item.innerHTML=`
+
+<div>
+
+<strong>${nombre}</strong><br>
+
+$${precio.toFixed(2)}
+
+</div>
+
+<button
+onclick="eliminar(this,${precio})"
+style="
+background:#d32f2f;
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:6px;
+cursor:pointer;
+font-size:14px;
+">
+
+❌
+
+</button>
+
+`;
+
+lista.appendChild(item);
+
+total+=precio;
+
+actualizarTotal();
+
+}
+
+/*==========================
+     ELIMINAR PRODUCTO
+==========================*/
+
+function eliminar(boton,precio){
+
+boton.parentElement.remove();
+
+total-=precio;
+
+if(total<0){
+
+total=0;
+
+}
+
+actualizarTotal();
+
+}
+
+/*==========================
+     ACTUALIZAR TOTAL
+==========================*/
+
+function actualizarTotal(){
+
+document.getElementById("total").innerHTML=
+
+total.toFixed(2);
+
+}
+
+/*==========================
+     FINALIZAR PEDIDO
+==========================*/
+
+function finalizar(){
+
+if(total===0){
+
+alert("⚠ Debes agregar al menos un producto antes de finalizar el pedido.");
+
+return;
+
+}
+
+let nombre=document.querySelector("input").value;
+
+if(nombre==""){
+
+nombre="Cliente";
+
+}
+
+alert(
+
+"🌿 Gracias por comprar en VIRIDIS VITA\n\n"+
+
+"Cliente: "+nombre+
+
+"\n\nTotal de productos: $"+
+
+total.toFixed(2)+
+
+"\n\n🚚 El costo del envío se calcula según la ubicación del cliente."+ 
+
+"\n\n⏱ Tiempo estimado de preparación: 20 minutos."
+
+);
+
+}
+
+</script>
+<!-- =====================================
+        BARRA DE BÚSQUEDA
+====================================== -->
+
+<section style="padding:20px 50px;">
+
+<div style="
+max-width:500px;
+margin:auto;
+display:flex;
+">
+
+<input
+type="text"
+id="buscador"
+placeholder="🔍 Buscar producto..."
+style="
+padding:15px;
+font-size:16px;
+border-radius:10px;
+border:1px solid #ccc;
+width:100%;
+"
+onkeyup="buscarProducto()">
+
+</div>
+
+</section>
+
+<!-- =====================================
+      CONTADOR DEL CARRITO
+====================================== -->
+
+<div
+style="
+position:fixed;
+right:25px;
+bottom:25px;
+background:#2E7D32;
+color:white;
+padding:15px;
+border-radius:50px;
+box-shadow:0 5px 15px rgba(0,0,0,.25);
+font-weight:bold;
+z-index:999;
+">
+
+🛒 Productos:
+<span id="contador">
+
+0
+
+</span>
+
+</div>
+
+<!-- =====================================
+      NOTIFICACIÓN
+====================================== -->
+
+<div
+id="toast"
+
+style="
+position:fixed;
+top:20px;
+right:20px;
+background:#2E7D32;
+color:white;
+padding:15px 25px;
+border-radius:10px;
+display:none;
+font-weight:bold;
+box-shadow:0 6px 18px rgba(0,0,0,.2);
+z-index:9999;
+">
+
+Producto agregado correctamente.
+
+</div>
+
+<script>
+
+/*====================
+ BUSCADOR
+====================*/
+
+function buscarProducto(){
+
+let filtro=document.getElementById("buscador").value.toLowerCase();
+
+let tarjetas=document.querySelectorAll(".card");
+
+tarjetas.forEach(function(card){
+
+let texto=card.innerText.toLowerCase();
+
+if(texto.includes(filtro)){
+
+card.style.display="block";
+
+}else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+
+/*====================
+ CONTADOR
+====================*/
+
+let cantidadProductos=0;
+
+const agregarOriginal=agregar;
+
+agregar=function(nombre,precio){
+
+agregarOriginal(nombre,precio);
+
+cantidadProductos++;
+
+document.getElementById("contador").innerHTML=cantidadProductos;
+
+mostrarToast();
+
+}
+
+/*====================
+ ELIMINAR
+====================*/
+
+const eliminarOriginal=eliminar;
+
+eliminar=function(boton,precio){
+
+eliminarOriginal(boton,precio);
+
+if(cantidadProductos>0){
+
+cantidadProductos--;
+
+}
+
+document.getElementById("contador").innerHTML=cantidadProductos;
+
+}
+
+/*====================
+ TOAST
+====================*/
+
+function mostrarToast(){
+
+let toast=document.getElementById("toast");
+
+toast.style.display="block";
+
+setTimeout(function(){
+
+toast.style.display="none";
+
+},1800);
+
+}
+
+</script>
+
+<!-- =====================================
+ ETIQUETAS EN PRODUCTOS
+ Agrega este bloque dentro de cada .card,
+ justo antes de la imagen <img>
+====================================== -->
+
+<div style="
+position:absolute;
+background:#43A047;
+color:white;
+padding:6px 14px;
+border-radius:0 0 12px 0;
+font-size:13px;
+font-weight:bold;
+z-index:5;
+">
+⭐ Más vendido
+</div>
+
+<!-- Para el Bowl puedes cambiar el texto por -->
+
+<div style="
+position:absolute;
+background:#FF9800;
+color:white;
+padding:6px 14px;
+border-radius:0 0 12px 0;
+font-size:13px;
+font-weight:bold;
+z-index:5;
+">
+🥣 Recomendado
+</div>
+
+<!-- Para el Wrap -->
+
+<div style="
+position:absolute;
+background:#1565C0;
+color:white;
+padding:6px 14px;
+border-radius:0 0 12px 0;
+font-size:13px;
+font-weight:bold;
+z-index:5;
+">
+🌯 Nuevo
+</div>
+<!--=====================================
+        SECCIÓN ¿POR QUÉ ELEGIRNOS?
+======================================-->
+
+<section style="
+background:#ffffff;
+padding:60px 40px;
+text-align:center;
+">
+
+<h2 style="
+color:#2E7D32;
+font-size:38px;
+margin-bottom:40px;
+">
+
+¿Por qué elegir Viridis Vita?
+
+</h2>
+
+<div style="
+display:flex;
+justify-content:center;
+gap:35px;
+flex-wrap:wrap;
+">
+
+<div style="
+width:280px;
+padding:30px;
+background:#F8FFF8;
+border-radius:18px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+">
+
+<h1>🥬</h1>
+
+<h3>Ingredientes Frescos</h3>
+
+<p>
+
+Seleccionamos ingredientes naturales y de calidad para ofrecer comidas saludables y llenas de sabor.
+
+</p>
+
+</div>
+
+<div style="
+width:280px;
+padding:30px;
+background:#F8FFF8;
+border-radius:18px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+">
+
+<h1>⚡</h1>
+
+<h3>Rápido y Práctico</h3>
+
+<p>
+
+Ideal para estudiantes y trabajadores que buscan alimentarse bien sin perder tiempo.
+
+</p>
+
+</div>
+
+<div style="
+width:280px;
+padding:30px;
+background:#F8FFF8;
+border-radius:18px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+">
+
+<h1>🌱</h1>
+
+<h3>Compromiso Ambiental</h3>
+
+<p>
+
+Utilizamos envases ecológicos y promovemos un consumo responsable.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--=====================================
+            FOOTER
+======================================-->
+
+<footer>
+
+<img src="logo.jpg"
+style="
+width:90px;
+margin-bottom:15px;
+">
+
+<h2>
+
+Viridis Vita
+
+</h2>
+
+<p>
+
+Bienestar, rápido y saludable
+
+</p>
+
+<br>
+
+<p>
+
+📍 Norte de Quito - Sector El Condado
+
+</p>
+
+<p>
+
+📦 Envíos disponibles (el costo del envío se calcula según la ubicación).
+
+</p>
+
+<p>
+
+📧 viridisvita@gmail.com
+
+</p>
+
+<p>
+
+📱 +593 98555055
+
+</p>
+
+<br>
+
+<hr style="
+margin:20px auto;
+width:80%;
+opacity:.3;
+">
+
+<p>
+
+© 2026 Viridis Vita
+
+Todos los derechos reservados.
+
+</p>
+
+</footer>
+
+<script>
+
+/*==========================
+  EFECTO DE APARICIÓN
+==========================*/
+
+const cards=document.querySelectorAll(".card");
+
+const observer=new IntersectionObserver((entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.style.opacity="1";
+
+entry.target.style.transform="translateY(0px)";
+
+}
+
+});
+
+});
+
+cards.forEach(card=>{
+
+card.style.opacity="0";
+
+card.style.transform="translateY(40px)";
+
+card.style.transition=".6s";
+
+observer.observe(card);
+
+});
+
+/*==========================
+  BOTÓN VOLVER ARRIBA
+==========================*/
+
+let subir=document.createElement("button");
+
+subir.innerHTML="⬆";
+
+subir.style.position="fixed";
+subir.style.bottom="90px";
+subir.style.right="25px";
+subir.style.width="55px";
+subir.style.height="55px";
+subir.style.borderRadius="50%";
+subir.style.border="none";
+subir.style.background="#2E7D32";
+subir.style.color="white";
+subir.style.fontSize="22px";
+subir.style.cursor="pointer";
+subir.style.display="none";
+subir.style.boxShadow="0 5px 15px rgba(0,0,0,.25)";
+subir.style.zIndex="999";
+
+document.body.appendChild(subir);
+
+window.addEventListener("scroll",()=>{
+
+if(window.scrollY>300){
+
+subir.style.display="block";
+
+}else{
+
+subir.style.display="none";
+
+}
+
+});
+
+subir.onclick=()=>{
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+};
+
+</script>
+
+</body>
+
+</html>
